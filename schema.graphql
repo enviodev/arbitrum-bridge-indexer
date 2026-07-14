@@ -1,0 +1,76 @@
+"A normalized bridge event from either Ethereum or Arbitrum One."
+type BridgeTransfer {
+  id: ID!
+  direction: String!
+  phase: String!
+  assetType: String!
+  token: String! @index
+  from: String! @index
+  to: String! @index
+  amount: BigInt!
+  messageId: String
+  transactionHash: String! @index
+  chainId: Int! @index
+  blockNumber: Int!
+  timestamp: Int! @index
+  logIndex: Int!
+  gateway: String!
+}
+
+"Cumulative, token-denominated bridge accounting for one L1 asset."
+type TokenStats {
+  id: ID!
+  assetType: String!
+  totalDeposited: BigInt!
+  totalWithdrawalsInitiated: BigInt!
+  totalWithdrawalsFinalized: BigInt!
+  lockedAmount: BigInt!
+  depositsInitiated: BigInt!
+  depositsFinalized: BigInt!
+  withdrawalsInitiated: BigInt!
+  withdrawalsFinalized: BigInt!
+  lastUpdatedBlock: Int!
+  lastUpdatedTimestamp: Int!
+}
+
+"Daily token flow, suitable for bridge-volume and net-flow charts."
+type DailyTokenStats {
+  id: ID!
+  day: Int! @index
+  token: String! @index
+  assetType: String!
+  depositVolume: BigInt!
+  withdrawalVolume: BigInt!
+  finalizedDepositVolume: BigInt!
+  finalizedWithdrawalVolume: BigInt!
+  depositsInitiated: BigInt!
+  depositsFinalized: BigInt!
+  withdrawalsInitiated: BigInt!
+  withdrawalsFinalized: BigInt!
+}
+
+"Protocol-level activity totals. Amounts are intentionally kept per token."
+type ProtocolStats {
+  id: ID!
+  trackedTokens: BigInt!
+  depositsInitiated: BigInt!
+  depositsFinalized: BigInt!
+  withdrawalsInitiated: BigInt!
+  withdrawalsFinalized: BigInt!
+  lastUpdatedBlock: Int!
+  lastUpdatedTimestamp: Int!
+}
+
+"A funded L1-to-L2 message correlated across the Inbox and Bridge logs."
+type NativeDepositMessage {
+  id: ID!
+  messageKind: Int!
+  messageType: String!
+  sender: String!
+  destination: String
+  amount: BigInt
+  payloadHash: String!
+  transactionHash: String!
+  blockNumber: Int!
+  timestamp: Int!
+}

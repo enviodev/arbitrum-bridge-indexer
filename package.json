@@ -1,0 +1,24 @@
+{
+  "name": "arbitrum-one-bridge-indexer",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "codegen": "envio codegen",
+    "dev": "envio dev",
+    "start": "envio start",
+    "test": "vitest run --test-timeout=10000",
+    "typecheck": "tsc --noEmit",
+    "check": "pnpm codegen && pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@types/node": "24.12.2",
+    "typescript": "6.0.3",
+    "vitest": "4.1.0"
+  },
+  "dependencies": {
+    "envio": "3.2.1"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

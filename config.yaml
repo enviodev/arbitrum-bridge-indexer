@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: arbitrum-one-canonical-bridge-indexer
+description: Canonical Arbitrum One bridge flows, messages, and token-denominated TVL
+address_format: lowercase
+field_selection:
+  transaction_fields:
+    - hash
+
+contracts:
+  - name: L1TokenGateway
+    events:
+      - event: "DepositInitiated(address l1Token, address indexed from, address indexed to, uint256 indexed sequenceNumber, uint256 amount)"
+      - event: "WithdrawalFinalized(address l1Token, address indexed from, address indexed to, uint256 indexed exitNum, uint256 amount)"
+  - name: L2TokenGateway
+    events:
+      - event: "DepositFinalized(address indexed l1Token, address indexed from, address indexed to, uint256 amount)"
+      - event: "WithdrawalInitiated(address l1Token, address indexed from, address indexed to, uint256 indexed l2ToL1Id, uint256 exitNum, uint256 amount)"
+  - name: DelayedInbox
+    events:
+      - event: "InboxMessageDelivered(uint256 indexed messageNum, bytes data)"
+  - name: L1Bridge
+    events:
+      - event: "MessageDelivered(uint256 indexed messageIndex, bytes32 indexed beforeInboxAcc, address inbox, uint8 kind, address sender, bytes32 messageDataHash, uint256 baseFeeL1, uint64 timestamp)"
+      - event: "BridgeCallTriggered(address indexed outbox, address indexed to, uint256 value, bytes data)"
+  - name: ArbSys
+    events:
+      - event: "L2ToL1Tx(address caller, address indexed destination, uint256 indexed hash, uint256 indexed position, uint256 arbBlockNum, uint256 ethBlockNum, uint256 timestamp, uint256 callvalue, bytes data)"
+
+chains:
+  - id: 1
+    # The token bridge predates Nitro. Starting just before the 2021 deployment
+    # preserves the full event-derived locked balance.
+    start_block: 12500000
+    contracts:
+      - name: L1TokenGateway
+        address:
+          - "0xa3a7b6f88361f48403514059f1f16c8e78d60eec" # standard ERC-20
+          - "0xcee284f754e854890e311e3280b767f80797180d" # custom ERC-20
+          - "0xd92023e9d9911199a6711321d1277285e6d4e2db" # WETH
+      - name: DelayedInbox
+        address: "0x4dbd4fc535ac27206064b68ffcf827b0a60bab3f"
+      - name: L1Bridge
+        address: "0x8315177ab297ba92a06054ce80a67ed4dbd7ed3a"
+
+  - id: 42161
+    start_block: 0
+    contracts:
+      - name: L2TokenGateway
+        address:
+          - "0x09e9222e96e7b4ae2a407b98d48e330053351eee" # standard ERC-20
+          - "0x096760f208390250649e3e8763348e783aef5562" # custom ERC-20
+          - "0x6c411ad3e74de3e7bd422b94a27770f5b86c623b" # WETH
+      - name: ArbSys
+        address: "0x0000000000000000000000000000000000000064"
