@@ -65,6 +65,18 @@ pnpm dev
 Open [http://localhost:8080](http://localhost:8080). The local Hasura password is
 `testing`.
 
+If another Envio indexer is already using the shared local Postgres and Hasura
+containers, give this indexer its own schema and metrics port:
+
+```bash
+ENVIO_PG_SCHEMA=arbitrum_bridge_demo \
+ENVIO_INDEXER_PORT=9917 \
+pnpm dev
+```
+
+Hasura remains at `http://localhost:8080`; the unique Postgres schema prevents
+dataset collisions and the separate indexer port prevents process collisions.
+
 Useful checks:
 
 ```bash
