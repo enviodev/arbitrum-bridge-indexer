@@ -40,7 +40,7 @@ type StatsDelta = {
   withdrawalsFinalized?: bigint;
 };
 
-const transferId = (chainId: number, transactionHash: string, logIndex: number) =>
+const transferId = (transactionHash: string, logIndex: number) =>
   `${chainId}-${transactionHash}-${logIndex}`;
 
 const normalize = (address: string) => address.toLowerCase();
@@ -233,7 +233,6 @@ indexer.onEvent(
         amount: event.params.amount,
         messageId: event.params.sequenceNumber.toString(),
         transactionHash: event.transaction.hash,
-        chainId: event.chainId,
         blockNumber: event.block.number,
         timestamp: event.block.timestamp,
         logIndex: event.logIndex,
@@ -261,7 +260,6 @@ indexer.onEvent(
         amount: event.params.amount,
         messageId: undefined,
         transactionHash: event.transaction.hash,
-        chainId: event.chainId,
         blockNumber: event.block.number,
         timestamp: event.block.timestamp,
         logIndex: event.logIndex,
@@ -289,7 +287,6 @@ indexer.onEvent(
         amount: event.params.amount,
         messageId: event.params.l2ToL1Id.toString(),
         transactionHash: event.transaction.hash,
-        chainId: event.chainId,
         blockNumber: event.block.number,
         timestamp: event.block.timestamp,
         logIndex: event.logIndex,
@@ -317,7 +314,6 @@ indexer.onEvent(
         amount: event.params.amount,
         messageId: event.params.exitNum.toString(),
         transactionHash: event.transaction.hash,
-        chainId: event.chainId,
         blockNumber: event.block.number,
         timestamp: event.block.timestamp,
         logIndex: event.logIndex,
@@ -399,7 +395,6 @@ indexer.onEvent(
         amount,
         messageId,
         transactionHash: event.transaction.hash,
-        chainId: event.chainId,
         blockNumber: event.block.number,
         timestamp: event.block.timestamp,
         logIndex: event.logIndex,
@@ -428,7 +423,6 @@ indexer.onEvent(
         amount: event.params.callvalue,
         messageId: event.params.hash.toString(),
         transactionHash: event.transaction.hash,
-        chainId: event.chainId,
         blockNumber: event.block.number,
         timestamp: event.block.timestamp,
         logIndex: event.logIndex,
@@ -464,7 +458,6 @@ indexer.onEvent(
         amount: event.params.value,
         messageId: undefined,
         transactionHash: event.transaction.hash,
-        chainId: event.chainId,
         blockNumber: event.block.number,
         timestamp: event.block.timestamp,
         logIndex: event.logIndex,

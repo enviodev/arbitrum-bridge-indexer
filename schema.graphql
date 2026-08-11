@@ -10,7 +10,6 @@ type BridgeTransfer {
   amount: BigInt!
   messageId: String
   transactionHash: String! @index
-  chainId: Int! @index
   blockNumber: Int!
   timestamp: Int! @index
   logIndex: Int!

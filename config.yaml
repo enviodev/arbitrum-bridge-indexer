@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=./node_modules/envio/evm.schema.json
 name: arbitrum-one-canonical-bridge-indexer
+disable_default_cross_chain: true # recommended; default in HyperIndex v4
 description: Canonical Arbitrum One bridge flows, messages, and token-denominated TVL
 address_format: lowercase
 field_selection:
