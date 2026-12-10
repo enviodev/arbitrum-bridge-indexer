@@ -40,7 +40,7 @@ type StatsDelta = {
   withdrawalsFinalized?: bigint;
 };
 
-const transferId = (transactionHash: string, logIndex: number) =>
+const transferId = (chainId: number, transactionHash: string, logIndex: number) =>
   `${chainId}-${transactionHash}-${logIndex}`;
 
 const normalize = (address: string) => address.toLowerCase();
